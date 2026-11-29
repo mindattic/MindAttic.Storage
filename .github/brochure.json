@@ -1,0 +1,60 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "library",
+  "tagline": "File uploads for ASP.NET Core in two lines.",
+  "summary": "MindAttic.Storage gives an ASP.NET Core app one upload API, a catalog row per file and a `/_media/{uid}` endpoint that streams safely with range support, so media handling stops being a weekend project.",
+  "pitchTitle": "Uploads, catalog and serving, done properly",
+  "pitch": [
+    "Every app that accepts files ends up rebuilding the same plumbing: stream the upload, record it, serve it back with the right headers, and make sure nobody can upload a page that runs script on your origin. MindAttic.Storage packages that plumbing into two registration lines and one endpoint mapping.",
+    "Uploads stream through in a single pass that computes size and SHA-256 without buffering the file in memory, so gigabyte uploads are as safe as thumbnails. Small payloads stay inline in the database row; larger ones spill to disk under a stable GUID. Every file is referred to by that one uid, so the storage layout can always be rebuilt from the catalog.",
+    "Serving is careful by default. `/_media/{uid}` answers with Range processing, an ETag from the SHA-256, Last-Modified and `nosniff`. Images, video, audio, text and PDF display inline; HTML, SVG, XML, JavaScript and anything unparseable download as attachments under a sandboxing Content-Security-Policy.",
+    "It ships as two NuGet packages: `MindAttic.Storage` with the abstraction, EF Core model, local-disk store and endpoint, and `MindAttic.Storage.Azure`, an Azure Blob backend with a URL signer that is kept for existing consumers but frozen now that MindAttic runs on local storage."
+  ],
+  "audience": [
+    { "title": "ASP.NET Core developers", "text": "Add uploads, a media catalog and a correct serving endpoint without writing any of it yourself." },
+    { "title": "Teams handling large media", "text": "Stream multi-gigabyte video uploads in one pass and serve them back with seeking." },
+    { "title": "Security-minded maintainers", "text": "Uploaded active content can never render inline on your origin; it downloads in a sandbox." }
+  ],
+  "features": [
+    { "title": "One store interface", "text": "`IMediaStore` offers `UploadAsync`, `ListAsync` by tenant, folder and media type, `GetMetaAsync`, `GetAsync` with a content stream, and `DeleteAsync`." },
+    { "title": "A real catalog row", "text": "Each `MediaItem` records uid, tenant, folder, file name, content type, size, SHA-256, dimensions, notes, timestamps and a row version, with indexes on uid, hash and tenant/folder/name." },
+    { "title": "Inline or on disk, decided while streaming", "text": "Payloads up to 2 MB (configurable) stay in the row; larger ones spill to `MediaRoot/{uid}/{file}`. `ThresholdSpillStream` decides without knowing the length up front." },
+    { "title": "One-pass hashing", "text": "Size and SHA-256 are computed in flight during the copy, so even huge uploads are never buffered in memory." },
+    { "title": "A media endpoint that does it right", "text": "`/_media/{uid}` streams with Range requests, ETag, Last-Modified and a private cache max-age, or redirects to a stored absolute URL." },
+    { "title": "Safe with untrusted uploads", "text": "HTML, SVG, XML, JavaScript and unparseable types download as attachments with `Content-Security-Policy: sandbox`; every response carries `X-Content-Type-Options: nosniff`." },
+    { "title": "Cross-platform file-name sanitizing", "text": "Path segments and Windows-invalid characters are stripped the same way on every OS, while rows stored under the earlier rule keep resolving." },
+    { "title": "No orphans, soft deletes", "text": "A cancelled or failed upload removes its spill file or partial blob. Deletes are soft, so a mistake is recoverable." },
+    { "title": "Optional Azure Blob backend", "text": "`AddMediaAzure` streams to a blob container and hands browsers signed, public or CDN URLs. It remains available for existing consumers and is frozen for new work." }
+  ],
+  "stepsTitle": "Add uploads to your app",
+  "steps": [
+    { "title": "Reference the package", "text": "Add `MindAttic.Storage` from your NuGet feed." },
+    { "title": "Map the catalog", "text": "Apply `MediaItemTypeConfiguration` in your DbContext and add an EF Core migration for the `MediaItem` table." },
+    { "title": "Register and map", "text": "Call `AddMedia<AppDbContext>()` and `app.MapMediaEndpoints()`." },
+    { "title": "Upload and link", "text": "`UploadAsync` returns the item; link to it at `/_media/{uid}`." }
+  ],
+  "quickstart": {
+    "title": "Wire it up",
+    "text": "Local disk is the default store; the `MediaItem` column mapping targets SQL Server.",
+    "lang": "csharp",
+    "code": "// Program.cs\nbuilder.Services.AddMedia<AppDbContext>(o => o.MediaRoot = @\"D:\\Data\\media\");\napp.MapMediaEndpoints();\n\n// anywhere you accept a file\nvar item = await store.UploadAsync(file.OpenReadStream(), file.FileName, file.ContentType, folder: \"covers\");\nvar url = $\"/_media/{item.Uid}\";"
+  },
+  "stack": ["C#", ".NET 10", "ASP.NET Core", "EF Core", "SQL Server", "NuGet"],
+  "ecosystem": {
+    "text": [
+      "MindAttic.Storage is the family's media layer. Prose and IdeaCms store their uploads through it, and both reference the package with a Debug-only project reference to a sibling checkout, so local changes are picked up without repacking.",
+      "It was formerly MindAttic.Media; the API and public type names are unchanged, only the namespaces moved to `MindAttic.Storage`."
+    ],
+    "related": [
+      { "name": "Prose", "text": "Stores its media through Storage" },
+      { "name": "IdeaCms", "text": "Another Storage consumer" }
+    ]
+  },
+  "status": {
+    "stage": "Released 1.0",
+    "headline": "1.0 is out; the local-disk store is the supported path",
+    "text": "Version 1.0.0 of both packages is published to the MindAttic NuGet feed and in use. With MindAttic's Azure resources retired, the remaining work is testing the local-disk DI wiring and documenting how consumers move off the frozen Azure backend.",
+    "milestone": "MindAttic.Storage 1.x: the local-disk store complete, the Azure backend frozen."
+  },
+  "callToAction": "Stop rebuilding upload plumbing"
+}
