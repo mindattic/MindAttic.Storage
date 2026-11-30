@@ -51,9 +51,9 @@ _Nothing recorded yet._
 | M.MDIA-T28 | 2026-11-24 | chore | closed | Rename GitHub repo mindattic/MindAttic.Media -> MindAttic.Storage, move D:\Projects\MindAttic\MindAttic.Media -> MindAttic.Storage, rename its tickets registry key (prefix M.MDIA kept), re-run the docs-site | gh rename |
 | M.MDIA-T29 | 2026-11-24 | docs | closed | README, docs and docs-site describe MindAttic.Storage: package names, install, the Debug dual-reference path, and a 'formerly MindAttic.Media' note with the old -> new package map | 483acda |
 | M.MDIA-T30 | 2026-11-24 | docs | closed | After every consumer task: a workspace sweep confirms no live MindAttic.Media / MindAttic.Media.Azure reference remains, and docs/MIGRATION.md records old -> new ids and the consumers moved (with ticket IDs) | 5c18aad |
-| M.MDIA-T31 | 2026-11-27 | feature | open | The supported local-disk path is wired and tested (portfolio reset, M.EXPT-T48) | — |
+| M.MDIA-T31 | 2026-11-27 | feature | open | Apps store files on local disk through one proven registration | — |
 | M.MDIA-T32 | 2026-11-27 | feature | open | AddMedia registers and configures the local store correctly | — |
-| M.MDIA-T33 | 2026-11-27 | feature | open | Docs reflect that Azure is gone and point consumers at the local store (portfolio reset, M.EXPT-T48) | — |
+| M.MDIA-T33 | 2026-11-27 | feature | open | Every consumer knows Azure storage is gone and how to move to the local store | — |
 | M.MDIA-T34 | 2026-11-27 | feature | open | docs/overview.md presents local disk as the supported store and the Azure package as frozen | — |
 | M.MDIA-T35 | 2026-11-27 | feature | open | Consumers still on MindAttic.Storage.Azure know how to move to AddMedia | — |
 | M.MDIA-T36 | 2026-11-27 | docs | open | docs/MIGRATION.md: name Prose (Prose.Core) and IdeaCms (IdeaCms.Blazor) as still referencing MindAttic.Storage.Azure 1.0.0 although Azure was decommissioned 2026-11-26, and give the switch to AddMedia<TContext> with a local MediaRoot as their follow-up | — |
@@ -72,7 +72,7 @@ _Nothing recorded yet._
 | M.MDIA-T49 | 2026-11-30 | feature | closed | Renamed from MindAttic.Media and published | built |
 | M.MDIA-T50 | 2026-11-30 | feature | closed | As a consumer, I reference MindAttic.Storage 1.0.0 (and the frozen Storage.Azure 1.0.0) from C:\LocalNuGet, with MIGRATION.md mapping the old Media names | built: d73f2c1, 5c18aad |
 | M.MDIA-T51 | 2026-11-30 | feature | closed | As an existing consumer, AddMediaAzure stores files in a blob container with an optional URL signer; frozen since the 2026-11-26 Azure decommission | built: src/MindAttic.Storage.Azure |
-| M.MDIA-T52 | 2026-11-30 | feature | open | MindAttic.Storage 2.0: the frozen MindAttic.Storage.Azure package is removed once no consumer references it, leaving one local-disk library | — |
+| M.MDIA-T52 | 2026-11-30 | feature | open | One storage package remains: the local-disk store, with the frozen Azure package removed once no consumer uses it | — |
 | M.MDIA-T53 | 2026-11-30 | feature | open | MindAttic.Storage.Azure leaves the solution and the feed story ends at 1.0.0 | — |
 | M.MDIA-T54 | 2026-11-30 | feature | open | As the maintainer, once Prose and IdeaCms no longer reference MindAttic.Storage.Azure (checked with a workspace grep), the Azure project, its tests and AddMediaAzure/IMediaUrlSigner leave the solution and docs say 1.0.0 was the last Azure package | — |
 | M.MDIA-T55 | 2026-11-30 | feature | open | Pack 2.0.0, docs current, owner sign-off | — |

@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+In `docs/ECOSYSTEM.md` MindAttic.Storage owns the **files** concern: apps store and serve uploaded files through it.
+
 MindAttic.Storage (formerly MindAttic.Media) is drop-in media storage for ASP.NET Core apps: one upload API, one
 catalog row per file and a `/_media/{uid}` endpoint that serves the file back safely. Azure was decommissioned on
 2026-11-26, so the finished product is a local-disk-only library: MindAttic.Storage 2.0.0 on the local feed, with
@@ -57,13 +59,13 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **S1.3.2 Azure Blob backend (frozen)** — M.MDIA-T51 — built. As an existing consumer, `AddMediaAzure` stores files
   in a blob container. Evidence: `src/MindAttic.Storage.Azure`.
 
-### E2. Local-disk contract — M.MDIA-T31 — MS-57
+### E2. Local-disk store proven — M.MDIA-T31 — MS-57
 #### F2.1 DI wiring — M.MDIA-T32 — MS-57
 - **M.MDIA-T4** — MS-57. As an app developer, `AddMedia` registers a scoped `LocalDiskMediaStore` as `IMediaStore`
   and applies my options (or the defaults). Acceptance: given `AddMedia` with no options, when `IMediaStore` is
   resolved, then it is a `LocalDiskMediaStore` with default `MediaStoreOptions`.
 
-### E3. Azure retirement docs — M.MDIA-T33 — MS-57
+### E3. Consumers guided off Azure — M.MDIA-T33 — MS-57
 #### F3.1 Overview marks Azure frozen — M.MDIA-T34 — MS-57
 - **M.MDIA-T10** — MS-57. As a new consumer, `docs/overview.md` presents the local-disk store as the supported path
   and the Azure package as frozen.
@@ -71,7 +73,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **M.MDIA-T36** — MS-57. As Prose or IdeaCms, `MIGRATION.md` names me as still on Storage.Azure 1.0.0 and tells me
   how to switch to `AddMedia<TContext>` with a local `MediaRoot`.
 
-### E4. Azure package retired — M.MDIA-T52 — MS-154
+### E4. One storage package — M.MDIA-T52 — MS-154
 #### F4.1 Remove the Azure package — M.MDIA-T53 — MS-154
 - **S4.1.1 Azure project removed** — M.MDIA-T54 — MS-154. As the maintainer, once no workspace project references
   `MindAttic.Storage.Azure`, the Azure project, its tests and the signer leave the solution. Acceptance: given a
@@ -85,6 +87,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - Active content never renders inline (M.MDIA-LAW-2); public type names and `/_media` stay stable (M.MDIA-LAW-4).
 
 ## 6. Interfaces and dependencies
+Platform concerns it uses (`docs/ECOSYSTEM.md`): none directly; the host app passes its storage root, which it reads through **MindAttic.Vault**.
 - Consumers: Prose (Prose.Core) and IdeaCms (IdeaCms.Blazor). Their switch off Storage.Azure gates MS-154.
 
 ## 7. Release sequence
@@ -96,3 +99,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, charter, MIGRATION.md, code and ticket history; the Azure package's removal became MS-154 | MAT-T397 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed, 0 buckets, 1 requires added (MS-154 after MS-57), 0 platform re-points | MAT-T465 |
