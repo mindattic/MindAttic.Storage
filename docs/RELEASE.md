@@ -30,8 +30,9 @@ and the `/_media/{uid}` endpoint, with a local-disk store and a now-frozen Azure
 | 800 | M.MDIA-T33 Azure retirement | Docs reflect that Azure is gone | M.MDIA-T34 README marks Azure frozen (890: M.MDIA-T10), M.MDIA-T35 Consumer switch note (880: M.MDIA-T36) |
 
 ## 5. Out of scope (not before this milestone)
+Permanent exclusions are listed in `docs/SPEC.md` §2.2 (Never in the product); the whole product, built and planned, is in `docs/SPEC.md`.
 - Any Azure Blob work or tests (signer, SAS, container factory) — Azure is decommissioned.
-- Deleting `MindAttic.Storage.Azure` — Prose and IdeaCms still reference it; they switch first.
+- Deleting `MindAttic.Storage.Azure` — planned as MS-154 (M.MDIA-T52), after Prose and IdeaCms switch.
 - New storage backends; non-SQL-Server column mappings.
 - Generic cleanups, bughunts and repo-sweep test runs.
 
@@ -45,3 +46,4 @@ and the `/_media/{uid}` endpoint, with a local-disk store and a now-frozen Azure
   voters answered, plurality quorum reached, consensus 1.0, no dissent.
 - Triage: 6 open → done 0, duplicate 0, wont-do 4 (T3, T8, T9, T22), kept 2 (T4 reworded to the local path,
   T10 reworded), new tasks 1 (T36).
+- 2026-11-30 — MAT-T360 consolidation: 9 open → done 0, superseded 0, wont-do 0, kept 9; spec: built 9, active 3, next milestones 2 stories (MS-154, Storage 2.0: local-disk only). M.MDIA-T10 and M.MDIA-T34 now target docs/overview.md.

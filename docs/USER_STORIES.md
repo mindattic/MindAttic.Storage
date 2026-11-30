@@ -30,7 +30,7 @@ _Nothing recorded yet._
 | M.MDIA-T7 | 2026-10-16 | chore | closed | Bug hunt: run an exhaustive /bughunt over the whole repo and fix every real bug found (each fix under its own fix ticket), then hunt again; close this only when a full pass finds nothing | 5c18aad36f45e5e6b51ecf652d017a4766eea62a |
 | M.MDIA-T8 | 2026-10-16 | chore | wont-do | Run the full unit test suite and fix every failure (each under its own fix ticket) until it passes; put the passing run in --ref. No test project: close this wont-do saying so | portfolio reset: repo-sweep test loop; tests run only on explicit owner request |
 | M.MDIA-T9 | 2026-10-16 | chore | wont-do | Clean up code and docs: remove dead code, stale comments and outdated or duplicated docs, and simplify where behaviour doesn't change (/simplify); tests stay green | portfolio reset: generic cleanup, audit nice-to-have |
-| M.MDIA-T10 | 2026-10-16 | docs | open | README.md: present the local-disk store (AddMedia) as the supported path and mark MindAttic.Storage.Azure as frozen after the 2026-11-26 Azure decommission (kept only for existing consumers, no new work); drop the Azure-first framing from the intro, diagram and quick start | user request 2026-10-16: approved repo sweep |
+| M.MDIA-T10 | 2026-10-16 | docs | open | docs/overview.md: present the local-disk store (AddMedia) as the supported path and mark MindAttic.Storage.Azure as frozen after the 2026-11-26 Azure decommission (kept only for existing consumers, no new work); drop the Azure-first framing from the intro, diagram and quick start | user request 2026-10-16: approved repo sweep |
 | M.MDIA-T11 | 2026-10-16 | docs | closed | Update USER_STORIES.md | — |
 | M.MDIA-T12 | 2026-10-19 | chore | wont-do | Convert tracked source files to LF line endings via .gitattributes, per HOUSE-LAW-13 (low priority) | — |
 | M.MDIA-T13 | 2026-10-20 | docs | closed | Publish MindAttic.Media docs to GitHub Pages via the shared Agency DocFX pipeline: run adopt-docs-site.ps1 (README.md as home page, docs/*.md as articles, API reference only where the code builds in CI), enable Pages with build_type=workflow, set the repo homepage URL, retire tools/build-readme.ps1 and README.htm, confirm the docs Actions run is green and https://mindattic.github.io/MindAttic.Media/ returns 200. Depends on MAT-T8. | — |
@@ -54,6 +54,26 @@ _Nothing recorded yet._
 | M.MDIA-T31 | 2026-11-27 | feature | open | The supported local-disk path is wired and tested (portfolio reset, M.EXPT-T48) | — |
 | M.MDIA-T32 | 2026-11-27 | feature | open | AddMedia registers and configures the local store correctly | — |
 | M.MDIA-T33 | 2026-11-27 | feature | open | Docs reflect that Azure is gone and point consumers at the local store (portfolio reset, M.EXPT-T48) | — |
-| M.MDIA-T34 | 2026-11-27 | feature | open | README presents local disk as the supported store and the Azure package as frozen | — |
+| M.MDIA-T34 | 2026-11-27 | feature | open | docs/overview.md presents local disk as the supported store and the Azure package as frozen | — |
 | M.MDIA-T35 | 2026-11-27 | feature | open | Consumers still on MindAttic.Storage.Azure know how to move to AddMedia | — |
 | M.MDIA-T36 | 2026-11-27 | docs | open | docs/MIGRATION.md: name Prose (Prose.Core) and IdeaCms (IdeaCms.Blazor) as still referencing MindAttic.Storage.Azure 1.0.0 although Azure was decommissioned 2026-11-26, and give the switch to AddMedia<TContext> with a local MediaRoot as their follow-up | — |
+| M.MDIA-T37 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 4c58162 |
+| M.MDIA-T38 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| M.MDIA-T39 | 2026-11-30 | feature | closed | Built: Media storage library | built: see docs/SPEC.md |
+| M.MDIA-T40 | 2026-11-30 | feature | closed | One upload API and one catalog row per file | built |
+| M.MDIA-T41 | 2026-11-30 | feature | closed | As an app, UploadAsync streams the file once, computing size and SHA-256 in the same pass | built: MediaStreams.CopyAndHashAsync |
+| M.MDIA-T42 | 2026-11-30 | feature | closed | As an app, payloads up to InlineThresholdBytes live in the row and larger ones spill to MediaRoot/{uid}/{file} | built: ThresholdSpillStream, LocalDiskMediaStore |
+| M.MDIA-T43 | 2026-11-30 | feature | closed | As an app, DeleteAsync flags the row and keeps the stored file | built: IMediaStore.DeleteAsync |
+| M.MDIA-T44 | 2026-11-30 | feature | closed | As an app, a cancelled or failed upload removes its spill file or partial blob | built: 4817589 |
+| M.MDIA-T45 | 2026-11-30 | feature | closed | As an app, rows stored under the old file-name rule still resolve after a naming change | built: MediaNaming.LegacySanitizeFileName |
+| M.MDIA-T46 | 2026-11-30 | feature | closed | The /_media/{uid} endpoint serves files safely | built |
+| M.MDIA-T47 | 2026-11-30 | feature | closed | As a browser, GET /_media/{uid} streams the file with ETag, Last-Modified and Range support | built: MapMediaEndpoints |
+| M.MDIA-T48 | 2026-11-30 | feature | closed | As a user, every response carries nosniff and active content only ever downloads under a sandbox CSP | built: fe7d3cb, M.MDIA-T18 |
+| M.MDIA-T49 | 2026-11-30 | feature | closed | Renamed from MindAttic.Media and published | built |
+| M.MDIA-T50 | 2026-11-30 | feature | closed | As a consumer, I reference MindAttic.Storage 1.0.0 (and the frozen Storage.Azure 1.0.0) from C:\LocalNuGet, with MIGRATION.md mapping the old Media names | built: d73f2c1, 5c18aad |
+| M.MDIA-T51 | 2026-11-30 | feature | closed | As an existing consumer, AddMediaAzure stores files in a blob container with an optional URL signer; frozen since the 2026-11-26 Azure decommission | built: src/MindAttic.Storage.Azure |
+| M.MDIA-T52 | 2026-11-30 | feature | open | MindAttic.Storage 2.0: the frozen MindAttic.Storage.Azure package is removed once no consumer references it, leaving one local-disk library | — |
+| M.MDIA-T53 | 2026-11-30 | feature | open | MindAttic.Storage.Azure leaves the solution and the feed story ends at 1.0.0 | — |
+| M.MDIA-T54 | 2026-11-30 | feature | open | As the maintainer, once Prose and IdeaCms no longer reference MindAttic.Storage.Azure (checked with a workspace grep), the Azure project, its tests and AddMediaAzure/IMediaUrlSigner leave the solution and docs say 1.0.0 was the last Azure package | — |
+| M.MDIA-T55 | 2026-11-30 | feature | open | Pack 2.0.0, docs current, owner sign-off | — |
+| M.MDIA-T56 | 2026-11-30 | feature | open | As a consumer, MindAttic.Storage 2.0.0 is on C:\LocalNuGet, docs/overview.md and MIGRATION.md describe the local-disk-only library, and the owner signs off | — |

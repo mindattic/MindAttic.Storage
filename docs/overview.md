@@ -21,6 +21,10 @@ Drop-in media storage for ASP.NET Core apps: one upload API, a catalog row per f
 
 Two NuGet packages: `MindAttic.Storage` (the abstraction, the EF Core model, the local-disk store and the endpoint) and `MindAttic.Storage.Azure` (the Azure Blob backend and URL signer).
 
+## Scope
+
+The complete product, built and planned, is specified in [docs/SPEC.md](SPEC.md); the current finish line is [docs/RELEASE.md](RELEASE.md). MS-57 documents the local-disk path and freezes Azure; MS-154 then removes the Azure package once Prose and IdeaCms have switched, finishing the product as 2.0.0.
+
 ## Why
 
 - Add uploads to an app with two registration lines and one endpoint mapping.
