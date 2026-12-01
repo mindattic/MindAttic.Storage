@@ -40,3 +40,19 @@ The names `MindAttic.Media.Viewer` and `MindAttic.Media.Capture` belong to other
 | Workspace root | `docs/workspace-repos.json` entry, legacy rules mirror, command catalog | MAT-T199 | 30f3e95, 214d424 |
 
 The closing sweep (M.MDIA-T30) searched every repo for `MindAttic\.Media(\.Azure)?([^.A-Za-z]|$)`. What still matches is dated record: ticket rows and descriptions, the Orchestrator's usage and test history, and design notes written before the rename.
+
+## Switching off MindAttic.Storage.Azure
+
+MindAttic's Azure resources were decommissioned on 2026-11-26, so `MindAttic.Storage.Azure` 1.0.0 is frozen: it stays on `C:\LocalNuGet` for the consumers below, gets no new work, and is removed in 2.0.0 (M.MDIA-T54, MS-154) once none of them references it. Two consumers still do:
+
+| Consumer | Where it references Storage.Azure | Its follow-up |
+|---|---|---|
+| Prose (`Prose.Core`) | `PackageReference MindAttic.Storage.Azure` 1.0.0 in `src/Prose.Core/Prose.Core.csproj`, beside its own `Azure.Storage.Blobs` audio store; media already registers `AddMedia<ProseDbContext>()` | PRS-T1408 |
+| IdeaCms (`IdeaCms.Blazor`) | `PackageReference` and Debug `ProjectReference` to `MindAttic.Storage.Azure` in `src/IdeaCms.Blazor/IdeaCms.Blazor.csproj`; `Media:Provider=azure` calls `AddMediaAzure<TContext>` in `Services/MediaProviderSetup.cs` | IDEA-T213 |
+
+To switch, in each consumer:
+
+1. Register the local store and give it a folder: `services.AddMedia<TContext>(o => o.MediaRoot = mediaRoot);` in place of `AddMediaAzure<TContext>(...)`. `MediaRoot` is the folder for payloads above `InlineThresholdBytes` (2 MB); smaller ones stay inline in the `MediaItem` row. Keep `app.MapMediaEndpoints();` as it is: without a registered `IMediaUrlSigner`, `/_media/{uid}` streams the file itself with Range, ETag and `Cache-Control`.
+2. Drop the Azure-only settings (`ConnectionString`, `BlobServiceUri`, `ContainerName`, `PublicRead`, `PublicBaseUri`, `UploadBlockSizeBytes` and `SignedUrlLifetime`) and any `Media:Provider=azure` branch that sets them.
+3. Remove `PackageReference Include="MindAttic.Storage.Azure"` (and its Debug `ProjectReference`) and `using MindAttic.Storage.Azure`; reference `MindAttic.Storage` 1.0.0 instead if the project did not already.
+4. Build. The `MediaItem` table does not change. Rows already uploaded to blob storage keep their blob URL and are redirected to it, which no longer resolves now that the account is gone; re-upload any of them that are still needed.

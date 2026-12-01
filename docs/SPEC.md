@@ -70,9 +70,10 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 #### F3.1 Overview marks Azure frozen — M.MDIA-T34 — built
 - **M.MDIA-T10** — built. As a new consumer, `docs/overview.md` presents the local-disk store as the supported path
   and the Azure package as frozen. Evidence: the overview's intro, diagram, quick start and "Azure is frozen" notice.
-#### F3.2 Consumer switch note — M.MDIA-T35 — MS-57
-- **M.MDIA-T36** — MS-57. As Prose or IdeaCms, `MIGRATION.md` names me as still on Storage.Azure 1.0.0 and tells me
-  how to switch to `AddMedia<TContext>` with a local `MediaRoot`.
+#### F3.2 Consumer switch note — M.MDIA-T35 — built
+- **M.MDIA-T36** — built. As Prose or IdeaCms, `MIGRATION.md` names me as still on Storage.Azure 1.0.0 and tells me
+  how to switch to `AddMedia<TContext>` with a local `MediaRoot`. Evidence: `MIGRATION.md` "Switching off
+  MindAttic.Storage.Azure" (follow-ups PRS-T1408, IDEA-T213).
 - **S3.0.1 One path off Azure** (membrane) — M.MDIA-T57 — MS-57. Acceptance: given both docs written, when a consumer
   starts at the overview, then it reaches `MIGRATION.md` by a link and every API either page names exists in the code.
   Joins F3.1 and F3.2.
@@ -111,3 +112,4 @@ Platform concerns it uses (`docs/ECOSYSTEM.md`): none directly; the host app pas
 | 2026-12-01 | Build-up plan phase: ledger 26/26 read and seated (every history credit was the rename sweep, R22); Azure-only code assigned to S4.1.1 (M.MDIA-T54), which now names `IMediaUrlSigner` and the signer branch; membranes S3.0.1 (M.MDIA-T57) and S4.0.1 (M.MDIA-T58) | M.MDIA-T52 |
 | 2026-12-01 | Build-up: `AddMedia` registration tests (`ServiceCollectionExtensionsTests`); F2.1 built | M.MDIA-T4 |
 | 2026-12-01 | Build-up: `docs/overview.md` presents `AddMedia` as the supported path and marks `MindAttic.Storage.Azure` frozen; F3.1 built | M.MDIA-T10 |
+| 2026-12-01 | Build-up: `MIGRATION.md` names Prose and IdeaCms as still on Storage.Azure 1.0.0 and gives the switch to `AddMedia<TContext>`; F3.2 built | M.MDIA-T36 |
