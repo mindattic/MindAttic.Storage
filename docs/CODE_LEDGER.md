@@ -5,7 +5,7 @@ Every tracked source file and the ticket in this repo's tree that accounts for i
 `tickets ledger MindAttic.Storage`. Rows marked `assigned`
 are written by agents and kept on regeneration; a folder row (ending in `/`) covers every file under it.
 
-**Accounted: 26 of 26 files (100%).** Unseated: 0. Unaccounted: 0.
+**Accounted: 27 of 27 files (100%).** Unseated: 0. Unaccounted: 0.
 
 ## Assigned
 
@@ -49,6 +49,7 @@ are written by agents and kept on regeneration; a folder row (ending in `/`) cov
 | `src/MindAttic.Storage.Tests/MediaEndpointTests.cs` | accounted | M.MDIA-T46 | assigned |  |
 | `src/MindAttic.Storage.Tests/MediaNamingTests.cs` | accounted | M.MDIA-T45 | assigned |  |
 | `src/MindAttic.Storage.Tests/MediaStreamsTests.cs` | accounted | M.MDIA-T41 | assigned |  |
+| `src/MindAttic.Storage.Tests/ServiceCollectionExtensionsTests.cs` | accounted | M.MDIA-T4 | history | M.MDIA-T4 |
 | `src/MindAttic.Storage.Tests/TestMediaContext.cs` | accounted | M.MDIA-T40 | assigned |  |
 | `src/MindAttic.Storage.Tests/ThresholdSpillStreamTests.cs` | accounted | M.MDIA-T42 | assigned |  |
 | `src/MindAttic.Storage/EndpointRouteBuilderExtensions.cs` | accounted | M.MDIA-T46 | assigned |  |
