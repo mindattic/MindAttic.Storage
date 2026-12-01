@@ -19,7 +19,7 @@ Drop-in media storage for ASP.NET Core apps: one upload API, a catalog row per f
 
 The supported package is `MindAttic.Storage`: the abstraction, the EF Core model, the local-disk store (`AddMedia`) and the endpoint.
 
-> **Azure is frozen.** MindAttic's Azure resources were decommissioned on 2026-11-26. `MindAttic.Storage.Azure` 1.0.0 (`AddMediaAzure`, the Azure Blob store and its URL signer) stays on the feed only for the consumers that still reference it; it gets no new work and is removed in 2.0.0 (MS-154). New apps use `AddMedia`; existing ones switch as described in [MIGRATION.md](MIGRATION.md).
+> **Azure is frozen.** MindAttic's Azure resources were decommissioned on 2026-11-26. `MindAttic.Storage.Azure` 1.0.0 (`AddMediaAzure`, the Azure Blob store and its URL signer) stays on the feed only for the consumers that still reference it; it gets no new work and is removed in 2.0.0 (MS-154). New apps use `AddMedia`; Prose and IdeaCms, the two apps still on it, switch to `AddMedia<TContext>` with a local `MediaRoot` as described in [MIGRATION.md: Switching off MindAttic.Storage.Azure](MIGRATION.md#switching-off-mindatticstorageazure).
 
 ## Scope
 
@@ -42,7 +42,7 @@ The complete product, built and planned, is specified in [docs/SPEC.md](SPEC.md)
 - **`/_media/{uid}` endpoint:** streams the content with range processing, an ETag from the SHA-256, Last-Modified and a private `Cache-Control` max-age. Every response carries `X-Content-Type-Options: nosniff`. Images, text, video, audio and PDF are served inline; other types download with their file name. Active content that a browser could run script from (`text/html`, `image/svg+xml`, XML and `+xml` types, JavaScript, and any content type that does not parse) is never rendered inline: it downloads as an attachment with `Content-Security-Policy: sandbox`, so an uploaded page cannot run on your origin.
 - **File-name sanitizing** that strips path segments (both `/` and `\`) and characters invalid on Windows, the same way on every OS. Blob paths of rows stored before this rule are still rebuilt with the earlier, OS-dependent rule (`MediaNaming.LegacySanitizeFileName`), so existing media keeps resolving.
 - **No orphans on failure:** if an upload is cancelled, the copy fails or the catalog save fails, the spill file is removed.
-- **Frozen: Azure Blob backend** (`MindAttic.Storage.Azure` 1.0.0, kept only for existing consumers). `AddMediaAzure` replaces the local store with `AzureBlobMediaStore` and registers `AzureBlobUrlSigner` as the `IMediaUrlSigner`; when a signer is registered, `/_media/{uid}` redirects to a signed or public blob URL instead of streaming, and a row whose stored location is an absolute http or https URL is redirected to it. No new work goes into this path; see [MIGRATION.md](MIGRATION.md) to leave it.
+- **Frozen: Azure Blob backend** (`MindAttic.Storage.Azure` 1.0.0, kept only for existing consumers). `AddMediaAzure` replaces the local store with `AzureBlobMediaStore` and registers `AzureBlobUrlSigner` as the `IMediaUrlSigner`; when a signer is registered, `/_media/{uid}` redirects to a signed or public blob URL instead of streaming, and a row whose stored location is an absolute http or https URL is redirected to it. No new work goes into this path; see [Switching off MindAttic.Storage.Azure](MIGRATION.md#switching-off-mindatticstorageazure) to leave it.
 
 ## Quick start
 

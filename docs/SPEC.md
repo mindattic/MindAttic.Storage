@@ -59,14 +59,14 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **S1.3.2 Azure Blob backend (frozen)** — M.MDIA-T51 — built. As an existing consumer, `AddMediaAzure` stores files
   in a blob container. Evidence: `src/MindAttic.Storage.Azure`.
 
-### E2. Local-disk store proven — M.MDIA-T31 — MS-57
+### E2. Local-disk store proven — M.MDIA-T31 — built
 #### F2.1 DI wiring — M.MDIA-T32 — built
 - **M.MDIA-T4** — built. As an app developer, `AddMedia` registers a scoped `LocalDiskMediaStore` as `IMediaStore`
   and applies my options (or the defaults). Acceptance: given `AddMedia` with no options, when `IMediaStore` is
   resolved, then it is a `LocalDiskMediaStore` with default `MediaStoreOptions`. Evidence:
   `ServiceCollectionExtensionsTests` (build-verified).
 
-### E3. Consumers guided off Azure — M.MDIA-T33 — MS-57
+### E3. Consumers guided off Azure — M.MDIA-T33 — built
 #### F3.1 Overview marks Azure frozen — M.MDIA-T34 — built
 - **M.MDIA-T10** — built. As a new consumer, `docs/overview.md` presents the local-disk store as the supported path
   and the Azure package as frozen. Evidence: the overview's intro, diagram, quick start and "Azure is frozen" notice.
@@ -74,7 +74,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **M.MDIA-T36** — built. As Prose or IdeaCms, `MIGRATION.md` names me as still on Storage.Azure 1.0.0 and tells me
   how to switch to `AddMedia<TContext>` with a local `MediaRoot`. Evidence: `MIGRATION.md` "Switching off
   MindAttic.Storage.Azure" (follow-ups PRS-T1408, IDEA-T213).
-- **S3.0.1 One path off Azure** (membrane) — M.MDIA-T57 — MS-57. Acceptance: given both docs written, when a consumer
+- **S3.0.1 One path off Azure** (membrane) — M.MDIA-T57 — built. Acceptance: given both docs written, when a consumer
   starts at the overview, then it reaches `MIGRATION.md` by a link and every API either page names exists in the code.
   Joins F3.1 and F3.2.
 
@@ -113,3 +113,4 @@ Platform concerns it uses (`docs/ECOSYSTEM.md`): none directly; the host app pas
 | 2026-12-01 | Build-up: `AddMedia` registration tests (`ServiceCollectionExtensionsTests`); F2.1 built | M.MDIA-T4 |
 | 2026-12-01 | Build-up: `docs/overview.md` presents `AddMedia` as the supported path and marks `MindAttic.Storage.Azure` frozen; F3.1 built | M.MDIA-T10 |
 | 2026-12-01 | Build-up: `MIGRATION.md` names Prose and IdeaCms as still on Storage.Azure 1.0.0 and gives the switch to `AddMedia<TContext>`; F3.2 built | M.MDIA-T36 |
+| 2026-12-01 | Build-up membrane: the overview's frozen notice links MIGRATION.md's switch section; a cross-read found every API name on both pages in the code; E3 built | M.MDIA-T57 |
