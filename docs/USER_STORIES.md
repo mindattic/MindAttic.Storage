@@ -55,8 +55,8 @@ _Nothing recorded yet._
 | M.MDIA-T32 | 2026-11-27 | feature | closed | AddMedia registers and configures the local store correctly | 9cf80aa |
 | M.MDIA-T33 | 2026-11-27 | feature | open | Every consumer knows Azure storage is gone and how to move to the local store | — |
 | M.MDIA-T34 | 2026-11-27 | feature | closed | docs/overview.md presents local disk as the supported store and the Azure package as frozen | children done |
-| M.MDIA-T35 | 2026-11-27 | feature | open | Consumers still on MindAttic.Storage.Azure know how to move to AddMedia | — |
-| M.MDIA-T36 | 2026-11-27 | docs | open | docs/MIGRATION.md: name Prose (Prose.Core) and IdeaCms (IdeaCms.Blazor) as still referencing MindAttic.Storage.Azure 1.0.0 although Azure was decommissioned 2026-11-26, and give the switch to AddMedia<TContext> with a local MediaRoot as their follow-up | — |
+| M.MDIA-T35 | 2026-11-27 | feature | closed | Consumers still on MindAttic.Storage.Azure know how to move to AddMedia | children done |
+| M.MDIA-T36 | 2026-11-27 | docs | closed | docs/MIGRATION.md: name Prose (Prose.Core) and IdeaCms (IdeaCms.Blazor) as still referencing MindAttic.Storage.Azure 1.0.0 although Azure was decommissioned 2026-11-26, and give the switch to AddMedia<TContext> with a local MediaRoot as their follow-up | a57d29d |
 | M.MDIA-T37 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 4c58162 |
 | M.MDIA-T38 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
 | M.MDIA-T39 | 2026-11-30 | feature | closed | Built: Media storage library | built: see docs/SPEC.md |
