@@ -99,4 +99,4 @@ Platform concerns it uses (`docs/ECOSYSTEM.md`): none directly; the host app pas
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, charter, MIGRATION.md, code and ticket history; the Azure package's removal became MS-154 | MAT-T397 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 3 renamed, 0 buckets, 1 requires added (MS-154 after MS-57), 0 platform re-points | MAT-T465 |
+| 2026-11-30 | MAT-T462 single-source pass: 3 renamed, 0 buckets, 1 requires added (MS-154 after MS-57), 0 platform re-points | MAT-T465 |
