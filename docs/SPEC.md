@@ -72,15 +72,22 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 #### F3.2 Consumer switch note — M.MDIA-T35 — MS-57
 - **M.MDIA-T36** — MS-57. As Prose or IdeaCms, `MIGRATION.md` names me as still on Storage.Azure 1.0.0 and tells me
   how to switch to `AddMedia<TContext>` with a local `MediaRoot`.
+- **S3.0.1 One path off Azure** (membrane) — M.MDIA-T57 — MS-57. Acceptance: given both docs written, when a consumer
+  starts at the overview, then it reaches `MIGRATION.md` by a link and every API either page names exists in the code.
+  Joins F3.1 and F3.2.
 
 ### E4. One storage package — M.MDIA-T52 — MS-154
 #### F4.1 Remove the Azure package — M.MDIA-T53 — MS-154
 - **S4.1.1 Azure project removed** — M.MDIA-T54 — MS-154. As the maintainer, once no workspace project references
   `MindAttic.Storage.Azure`, the Azure project, its tests and the signer leave the solution. Acceptance: given a
   workspace grep finds no Storage.Azure reference, when the solution builds, then it has no Azure project.
+  It also takes `IMediaUrlSigner`, the endpoint's signed-URL branch and `SignedUrlLifetime`, which serve only Azure.
 #### F4.2 Storage 2.0 polish and release — M.MDIA-T55 — MS-154
 - **S4.2.1 Storage 2.0.0 released** — M.MDIA-T56 — MS-154. As a consumer, 2.0.0 is on `C:\LocalNuGet`, the docs
   describe the local-disk-only library, and the owner signs off.
+- **S4.0.1 The package on the feed** (membrane) — M.MDIA-T58 — MS-154. Acceptance: given 2.0.0 on `C:\LocalNuGet`, when
+  a scratch app restores it alone, registers `AddMedia`, maps `/_media/{uid}` and stores and reads one file, then it
+  works and the package holds no Azure types. Joins F4.1 and F4.2.
 
 ## 5. Non-functional requirements
 - .NET 10, ASP.NET Core and EF Core on SQL Server. Streaming, never buffering whole uploads.
@@ -100,3 +107,4 @@ Platform concerns it uses (`docs/ECOSYSTEM.md`): none directly; the host app pas
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, charter, MIGRATION.md, code and ticket history; the Azure package's removal became MS-154 | MAT-T397 |
 | 2026-11-30 | MAT-T462 single-source pass: 3 renamed, 0 buckets, 1 requires added (MS-154 after MS-57), 0 platform re-points | MAT-T465 |
+| 2026-12-01 | Build-up plan phase: ledger 26/26 read and seated (every history credit was the rename sweep, R22); Azure-only code assigned to S4.1.1 (M.MDIA-T54), which now names `IMediaUrlSigner` and the signer branch; membranes S3.0.1 (M.MDIA-T57) and S4.0.1 (M.MDIA-T58) | M.MDIA-T52 |

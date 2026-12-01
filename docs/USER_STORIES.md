@@ -77,3 +77,5 @@ _Nothing recorded yet._
 | M.MDIA-T54 | 2026-11-30 | feature | open | As the maintainer, once Prose and IdeaCms no longer reference MindAttic.Storage.Azure (checked with a workspace grep), the Azure project, its tests and AddMediaAzure/IMediaUrlSigner leave the solution and docs say 1.0.0 was the last Azure package | — |
 | M.MDIA-T55 | 2026-11-30 | feature | open | Pack 2.0.0, docs current, owner sign-off | — |
 | M.MDIA-T56 | 2026-11-30 | feature | open | As a consumer, MindAttic.Storage 2.0.0 is on C:\LocalNuGet, docs/overview.md and MIGRATION.md describe the local-disk-only library, and the owner signs off | — |
+| M.MDIA-T57 | 2026-12-01 | feature | open | Membrane of M.MDIA-T33: the frozen notice in the overview (M.MDIA-T34) and the switch note (M.MDIA-T35) meet in one reader's path and one API, as the code names it | — |
+| M.MDIA-T58 | 2026-12-01 | feature | open | Membrane of M.MDIA-T52: the Azure removal (M.MDIA-T53) and the 2.0.0 release (M.MDIA-T55) meet in the package on the feed; a scratch app restores it and stores one file | — |
