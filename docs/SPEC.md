@@ -67,9 +67,9 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
   `ServiceCollectionExtensionsTests` (build-verified).
 
 ### E3. Consumers guided off Azure — M.MDIA-T33 — MS-57
-#### F3.1 Overview marks Azure frozen — M.MDIA-T34 — MS-57
-- **M.MDIA-T10** — MS-57. As a new consumer, `docs/overview.md` presents the local-disk store as the supported path
-  and the Azure package as frozen.
+#### F3.1 Overview marks Azure frozen — M.MDIA-T34 — built
+- **M.MDIA-T10** — built. As a new consumer, `docs/overview.md` presents the local-disk store as the supported path
+  and the Azure package as frozen. Evidence: the overview's intro, diagram, quick start and "Azure is frozen" notice.
 #### F3.2 Consumer switch note — M.MDIA-T35 — MS-57
 - **M.MDIA-T36** — MS-57. As Prose or IdeaCms, `MIGRATION.md` names me as still on Storage.Azure 1.0.0 and tells me
   how to switch to `AddMedia<TContext>` with a local `MediaRoot`.
@@ -110,3 +110,4 @@ Platform concerns it uses (`docs/ECOSYSTEM.md`): none directly; the host app pas
 | 2026-11-30 | MAT-T462 single-source pass: 3 renamed, 0 buckets, 1 requires added (MS-154 after MS-57), 0 platform re-points | MAT-T465 |
 | 2026-12-01 | Build-up plan phase: ledger 26/26 read and seated (every history credit was the rename sweep, R22); Azure-only code assigned to S4.1.1 (M.MDIA-T54), which now names `IMediaUrlSigner` and the signer branch; membranes S3.0.1 (M.MDIA-T57) and S4.0.1 (M.MDIA-T58) | M.MDIA-T52 |
 | 2026-12-01 | Build-up: `AddMedia` registration tests (`ServiceCollectionExtensionsTests`); F2.1 built | M.MDIA-T4 |
+| 2026-12-01 | Build-up: `docs/overview.md` presents `AddMedia` as the supported path and marks `MindAttic.Storage.Azure` frozen; F3.1 built | M.MDIA-T10 |
