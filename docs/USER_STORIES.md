@@ -53,7 +53,7 @@ _Nothing recorded yet._
 | M.MDIA-T30 | 2026-11-24 | docs | closed | After every consumer task: a workspace sweep confirms no live MindAttic.Media / MindAttic.Media.Azure reference remains, and docs/MIGRATION.md records old -> new ids and the consumers moved (with ticket IDs) | 5c18aad |
 | M.MDIA-T31 | 2026-11-27 | feature | closed | Apps store files on local disk through one proven registration | children done |
 | M.MDIA-T32 | 2026-11-27 | feature | closed | AddMedia registers and configures the local store correctly | 9cf80aa |
-| M.MDIA-T33 | 2026-11-27 | feature | open | Every consumer knows Azure storage is gone and how to move to the local store | — |
+| M.MDIA-T33 | 2026-11-27 | feature | closed | Every consumer knows Azure storage is gone and how to move to the local store | children done |
 | M.MDIA-T34 | 2026-11-27 | feature | closed | docs/overview.md presents local disk as the supported store and the Azure package as frozen | children done |
 | M.MDIA-T35 | 2026-11-27 | feature | closed | Consumers still on MindAttic.Storage.Azure know how to move to AddMedia | children done |
 | M.MDIA-T36 | 2026-11-27 | docs | closed | docs/MIGRATION.md: name Prose (Prose.Core) and IdeaCms (IdeaCms.Blazor) as still referencing MindAttic.Storage.Azure 1.0.0 although Azure was decommissioned 2026-11-26, and give the switch to AddMedia<TContext> with a local MediaRoot as their follow-up | a57d29d |
@@ -77,5 +77,5 @@ _Nothing recorded yet._
 | M.MDIA-T54 | 2026-11-30 | feature | open | As the maintainer, once Prose and IdeaCms no longer reference MindAttic.Storage.Azure (checked with a workspace grep), the Azure project, its tests and AddMediaAzure/IMediaUrlSigner leave the solution and docs say 1.0.0 was the last Azure package | — |
 | M.MDIA-T55 | 2026-11-30 | feature | open | Pack 2.0.0, docs current, owner sign-off | — |
 | M.MDIA-T56 | 2026-11-30 | feature | open | As a consumer, MindAttic.Storage 2.0.0 is on C:\LocalNuGet, docs/overview.md and MIGRATION.md describe the local-disk-only library, and the owner signs off | — |
-| M.MDIA-T57 | 2026-12-01 | feature | open | Membrane of M.MDIA-T33: the frozen notice in the overview (M.MDIA-T34) and the switch note (M.MDIA-T35) meet in one reader's path and one API, as the code names it | — |
+| M.MDIA-T57 | 2026-12-01 | feature | closed | Membrane of M.MDIA-T33: the frozen notice in the overview (M.MDIA-T34) and the switch note (M.MDIA-T35) meet in one reader's path and one API, as the code names it | 65d5a5d |
 | M.MDIA-T58 | 2026-12-01 | feature | open | Membrane of M.MDIA-T52: the Azure removal (M.MDIA-T53) and the 2.0.0 release (M.MDIA-T55) meet in the package on the feed; a scratch app restores it and stores one file | — |
